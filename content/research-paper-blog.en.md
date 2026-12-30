@@ -1,67 +1,67 @@
-# When the cake cannot be cut: From EF1 and NSW to fairness at every step
+# Can we ever divide things fairly?
 
-_When resources cannot be divided freely, how should we decide who receives what?_
+_When a thing cannot be cut, how do we decide who gets which piece?_
 
 ---
 
-When two children want the same cake, an adult may say, “One cuts; the other chooses first.” The cutter has a reason to be careful, while the chooser can protect their own interest.
+Two children are fighting over a cake. An adult says what adults always say: “One of you cuts, the other chooses first.” The one holding the knife has every reason to be careful. The one choosing first need not be.
 
-The rule works because cake can be cut. A house, computer, or course seat cannot. The hardest part of fair allocation often begins with indivisibility.
+The trick works because the cake can be cut. A house cannot. Neither can a laptop, or a seat in a seminar room. That is where fair division gets hard — not in the people, but in the things.
 
-## I. When goods can be divided
+## I. When the cake can be cut
 
-In 1948, mathematician Hugo Steinhaus gave a systematic treatment of cake cutting in _The Problem of Fair Division_, an important starting point for modern fair-division research.[^1]
+In 1948, Hugo Steinhaus put cake-cutting on a mathematical footing in _The Problem of Fair Division_ — one of the starting points of the modern field.[^1]
 
-Divide-and-choose does not require people to share the same preferences, yet each can secure at least half of the value by their own judgment. At a larger scale, Fisher markets use budgets and prices to coordinate demand for divisible goods. The Eisenberg–Gale optimization formulation later became a central tool for studying these equilibria.[^2]
+Divide-and-choose assumes nothing about what either person likes. They may want completely different halves, and each still walks away with at least half the cake by their own reckoning. Scale the idea up and it becomes a Fisher market, where budgets and prices sort out who gets what. The Eisenberg–Gale formulation of that equilibrium became a standard tool for studying it.[^2]
 
-Indivisible goods, however, must be assigned whole to one person, so many elegant tools from continuous markets no longer apply directly.
+But an indivisible good has to go, whole, to one person. And with that single requirement, most of the elegant machinery built for divisible goods stops applying.
 
-## II. When goods cannot be divided: EF1, EFX, and NSW
+## II. When the cake cannot be cut
 
-Indivisible goods do not always admit an exactly envy-free allocation. Exact envy-freeness requires every person $i$ to believe, for every person $j$, that
+Try to split what cannot be split, and exact envy-freeness may be out of reach. Exact envy-freeness asks that every person $i$, looking at any other person $j$, should feel
 
 $$
 v_i(A_i)\geq v_i(A_j),
 $$
 
-but such an allocation may not exist with indivisible goods.
+With indivisible goods, no such allocation need exist.
 
 ### EF1 and EFX
 
-In 2004, Lipton, Markakis, Mossel, and Saberi developed an approximate-fairness idea closely related to EF1. Budish formally named and popularized envy-free up to one good in 2011.[^3][^4]
+In 2004, Lipton, Markakis, Mossel, and Saberi introduced the approximate notion that is now tied closely to EF1. Budish gave envy-free up to one good its name and wider currency in 2011.[^3][^4]
 
-EF1 requires that even if $i$ envies $j$, there is some good $g$ in $j$’s bundle such that
+EF1 says: suppose $i$ does envy $j$. Then somewhere in $j$’s bundle there is one good $g$ such that
 
 $$
 v_i(A_i)\geq v_i(A_j\setminus\{g\}).
 $$
 
-No item is actually removed. The test asks whether the envy can be attributed to one indivisible good. For nonnegative additive valuations, EF1 allocations always exist and can be found efficiently.
+Nothing is actually taken away. The question is only whether the envy hangs on a single indivisible item. When valuations are additive and nonnegative, an EF1 allocation always exists — and it can be found efficiently.
 
-EFX is stronger: envy must disappear after removing any positively valued good from the envied bundle, not merely some suitable good. Existence is known for up to three agents. Whether a complete EFX allocation always exists for four agents with general additive valuations remains open.[^5]
+EFX goes further. Removing one particular good is not enough; envy has to vanish no matter which good the envier values is taken out of the envied bundle. Existence is settled for three agents. For four agents with general additive valuations, whether an EFX allocation always exists is still open.[^5]
 
-### NSW: One score for efficiency and balance
+### NSW: one number for efficiency and balance
 
-Nash social welfare, or NSW, traces its central idea to John Nash’s 1950 work on bargaining.[^6] For an allocation $A$, it is usually defined as
+Nash social welfare, or NSW, goes back to Nash’s 1950 paper on bargaining.[^6] For an allocation $A$, it is usually written as
 
 $$
 \operatorname{NSW}(A)
 =\left(\prod_{i=1}^{n}v_i(A_i)\right)^{1/n}.
 $$
 
-If Alice and Bob receive values 12 and 3, their NSW is 6. A split of 8 and 7 has the same total value of 15 but a higher NSW of about 7.48. Multiplication prevents one person’s high value from completely hiding another person’s low value.
+Give Alice 12 and Bob 3, and their NSW is 6. Split the same total of 15 as 8 and 7 instead, and NSW climbs to about 7.48. Multiplication leaves nowhere for a high score to hide a low one.
 
-In a 2016 conference version, Caragiannis and coauthors proved that with indivisible goods and additive valuations, a maximum-NSW allocation is both EF1 and Pareto optimal. The full journal version appeared in 2019.[^7]
+In a 2016 conference paper, Caragiannis and coauthors showed that with indivisible goods and additive valuations, a maximum-NSW allocation is both EF1 and Pareto optimal. The full journal version followed in 2019.[^7]
 
-> This site sometimes displays the Nash product, $\prod_i v_i(A_i)$, directly. With a fixed number of agents, maximizing the product and maximizing its geometric mean select the same allocations; only the scale differs.
+> The site sometimes shows the Nash product $\prod_i v_i(A_i)$ directly. With the number of agents fixed, maximizing the product and maximizing the geometric mean pick out the same allocations; only the scale changes.
 
 ## III. Why is NSW difficult to maximize?
 
-Allocating $m$ goods among $n$ agents creates $n^m$ candidate allocations. Moving one indivisible good can change both the envy relationships and the NSW score.
+Give $m$ goods to $n$ agents and there are $n^m$ ways to do it. Move one indivisible item and you can change both who envies whom and the NSW that goes with it.
 
-For general additive valuations, maximizing NSW is NP-hard. Lee proved in 2017 that it is APX-hard.[^8] The difficulty is therefore not limited to finding the exact optimum; there are also theoretical limits on arbitrarily close polynomial-time approximation.
+For general additive valuations, maximizing NSW is NP-hard. Euiwoong Lee showed in 2017 that it is APX-hard.[^8] The trouble is not only finding the exact optimum. Even getting arbitrarily close runs into a theoretical wall.
 
-Our paper narrows the setting to **identical additive valuations**: everyone gives the same value to each good, so the remaining task is to balance a commonly agreed total value. Even then, deciding whether there is an EF1 allocation satisfying
+Our paper narrows the field to **identical additive valuations**: everyone values each good the same way, so the only question left is how to split one commonly agreed pool of value evenly. Even here, deciding whether there is an EF1 allocation with
 
 $$
 \operatorname{NSW}(A)\geq T
@@ -69,87 +69,87 @@ $$
 
 is strongly NP-complete.[^9]
 
-A maximum-NSW allocation is already EF1. The fairness constraint does not block the optimum; finding the best balance was difficult to begin with.
+And a maximum-NSW allocation is already EF1. Fairness is not what stands in the way of the best answer. The best balance is simply hard to find.
 
-## IV. What does our paper contribute?
+## IV. What our paper does
 
-_EF1-Constrained Nash Social Welfare with Identical Additive Valuations: Complexity, Guarantees, and Experiments_ asks: if an allocation is EF1, how much NSW must it guarantee?
+_EF1-Constrained Nash Social Welfare with Identical Additive Valuations: Complexity, Guarantees, and Experiments_ asks a plain question: if an allocation is EF1, what NSW can it promise?
 
-### Smaller goods bring EF1 closer to optimal NSW
+### The smaller the goods, the closer EF1 comes to optimal NSW
 
-With identical additive valuations and a positive optimal NSW, every EF1 allocation is known to achieve at least
+When valuations are identical and additive, and the optimal NSW is positive, every EF1 allocation is already known to reach at least
 
 $$
 e^{-1/e}\approx0.6922
 $$
 
-of the optimum. This is a worst-case guarantee, not a typical prediction.
+of the optimum. That is a worst-case floor, not a forecast for the typical instance.
 
-The paper proves stronger results:
+The paper proves two sharper things:
 
-- If every good has the same value, every EF1 allocation is NSW-optimal
-- If the largest item value $\Delta$ is small relative to the average share $\mu$, with $\Delta\leq\varepsilon\mu$, every EF1 allocation approaches optimal NSW
+- If every good is worth the same, every EF1 allocation is NSW-optimal
+- If the largest single value $\Delta$ is small next to the average share $\mu$ — that is, $\Delta\leq\varepsilon\mu$ — then every EF1 allocation lands close to optimal NSW
 
-For a fixed number of agents, as $\varepsilon$ approaches zero, the approximation ratio satisfies
+With the number of agents fixed, as $\varepsilon$ approaches zero, the approximation ratio behaves like
 
 $$
 \rho_n(\varepsilon)=1-O(\varepsilon^2).
 $$
 
-One extremely valuable item can create a large imbalance. When each item is small, EF1 more strongly constrains the total bundle values to remain close.
+The intuition is not subtle. One very expensive item can open a wide gap all by itself. The smaller the items, the harder EF1 has to work to keep everyone’s total close.
 
-### Fairness at every step, not only at the end
+### Fair at every step, not just at the end
 
-Jobs and supplies often arrive one at a time. A final allocation may be EF1 even if the process remains unbalanced for a long period. The paper therefore studies **prefix-wise EF1**: after every assignment, the allocation formed so far must satisfy EF1.
+Work and supplies tend to arrive one piece at a time. An allocation can be EF1 at the finish line and still have been lopsided for most of the race. So the paper studies **prefix-wise EF1**: after every single assignment, the allocation so far must already be EF1.
 
-PriorityNet trains a policy with Proximal Policy Optimization (PPO) and uses prospective EF1 action masking. It first removes actions that would violate EF1, then lets the model choose a high-NSW option among the remaining fair actions.
+PriorityNet trains its policy with Proximal Policy Optimization (PPO), behind a prospective EF1 action mask. The system rules out any next step that would break EF1, then lets the model pick a high-NSW move from the fair ones that remain.
 
-Fairness is therefore built into the feasible action set. Learning chooses among fair alternatives.
+Fairness is not something the model learns to imitate. It is written into the moves the model is allowed to make. Learning only chooses among the fair options.
 
-### Experimental results
+### Results
 
-The paper tests 3,000 instances in each of an offline full-information setting and a random-order online setting, covering 2–20 agents and 5–100 goods.[^9]
+The paper tests 3,000 instances in an offline full-information setting and another 3,000 in a random-order online setting, with 2–20 agents and 5–100 goods.[^9]
 
 | Setting | Mean normalized NSW | Baseline | Win-minus-loss |
 | --- | ---: | --- | ---: |
 | Offline, full information | 0.9911 | Offline LPT | +27.10% |
 | Online, random order | 0.9701 | Least-valued-bundle rule | +17.87% |
 
-Normalized NSW is measured against the ideal upper bound from a perfectly divisible equal share. Win-minus-loss is the win rate minus the loss rate in instance-level comparisons, not the percentage increase in NSW.
+Normalized NSW is measured against the ideal upper bound you would get if the goods could be split perfectly evenly. Win-minus-loss is the share of instances won minus the share lost, not a percentage gain in NSW.
 
-PriorityNet’s aggregate offline welfare matches LPT to four decimal places. Online, normalized NSW rises modestly from 0.9694 to 0.9701. The careful conclusion is that PriorityNet guarantees EF1 at every step while staying close to the ideal welfare upper bound over the tested range.
+Offline, PriorityNet’s overall welfare matches LPT to four decimal places. Online, it edges normalized NSW from 0.9694 up to 0.9701. The honest summary is modest: PriorityNet guarantees EF1 at every step and, across the tested range, stays close to the ideal upper bound.
 
-## V. Real-world applications
+## V. The same question, in the world
 
-The same structure appears in many settings:
+The same structure repeats in a lot of places:
 
-- **Courses and seats**: Students have different preferences, and every class has limited capacity
-- **Jobs and computing resources**: Tasks arrive over time, and the process should not consistently disadvantage one person or machine
-- **Public supplies**: Medical equipment, shared spaces, and emergency goods cannot always be divided
+- **Course seats.** Students want different classes, and every room is finite
+- **Jobs and machine time.** Tasks arrive one by one; the process cannot keep favoring the same person or the same machine
+- **Public supplies.** Medical equipment, shared space, and relief goods rarely come in divisible form
 
-Mathematics cannot decide who is more deserving. It can state clearly what a rule guarantees, what it sacrifices, and which criterion produced a disputed result.
+A model cannot tell a society who deserves more. It can tell it, precisely, what a rule protects, what the rule gives up, and which criterion a disagreement is really about.
 
-## VI. Does mathematical fairness feel fair?
+## VI. Does mathematical fairness match our gut sense of fairness?
 
-Suppose two people both value a mansion at 100 and a bucket at 1. Alice receives the mansion; Bob receives the bucket.
+Suppose two people agree on the numbers: the mansion is worth 100, the bucket is worth 1. Alice gets the mansion. Bob gets the bucket.
 
-Bob clearly envies Alice. Yet after removing Alice’s only item for the EF1 comparison, her bundle is worth 0. Bob’s bucket is worth 1, so this highly unequal allocation still satisfies EF1.
+Bob plainly envies Alice. Now run the EF1 check: take away Alice’s mansion — her only item — and her bundle is worth 0. Bob’s bucket is worth 1. The gap could hardly be wider, and the allocation still passes EF1.
 
-EF1 says that envy can be attributed to one indivisible good. It does not say that the two people are equally well off.
+EF1 says envy can be blamed on one indivisible good. It does not say the two of them are equally well off.
 
-Pareto optimality can also be permissive. If Alice receives every good and values each one positively, transferring anything to Bob makes Alice worse off. “Alice takes everything” may therefore be Pareto optimal, but that does not make the outcome equal or acceptable.
+Pareto optimality is generous in much the same way. If Alice takes everything and values every item positively, handing any one of them to Bob makes Alice worse off. “Alice takes all” can be Pareto optimal — which says nothing about whether it is equal, or acceptable.
 
-These examples do not make the definitions useless. They show that each captures only one part of fairness. Human judgment may also care about need, prior ownership, transparency, and whether inequality accumulates over time.
+None of this makes the definitions useless. It means each one lights up only a corner of fairness. People also care about need, about who owned what first, about whether the process was transparent, and about whether inequality compounds over time.
 
-That is why this site asks visitors for an intuitive judgment before revealing EF1, EFX, and NSW. A formula is not the final judge. It is a mirror that helps us see which part of fairness our intuition values.
+That is why this site asks you to answer by instinct before it shows you EF1, EFX, and NSW. A formula is not the final verdict. It is a mirror — and it shows you what your own sense of fairness is really looking at.
 
 ## Conclusion
 
-Divisible cake allows elegant procedures. Indivisible goods force us to accept approximations. NSW creates a measurable balance between efficiency and equality, while PriorityNet asks every step of the process to preserve EF1.
+A cake that cuts cleanly teaches us to design elegant procedures. Goods that do not cut force us to settle for approximate fairness. NSW gives efficiency and balance a common measure. PriorityNet asks every step of the allocation to keep EF1 intact.
 
-Our paper draws several boundaries: optimal NSW remains difficult to find, every EF1 allocation has a baseline welfare guarantee, that guarantee approaches optimality as individual goods become small, and fairness can be built directly into a learning system’s feasible actions.
+Our paper draws a few lines: optimal NSW is still hard to find; every EF1 allocation comes with a baseline welfare guarantee; that guarantee closes in on the optimum as the goods get smaller; and a fairness constraint can live directly inside a learning system’s feasible actions.
 
-Fair allocation has no single formula. The important task is to explain honestly what a rule protects and which trade-offs it accepts.
+There is no single formula for fair allocation. What matters is being honest about what a rule protects — and what we agree to pay for it.
 
 ## Read the full paper
 

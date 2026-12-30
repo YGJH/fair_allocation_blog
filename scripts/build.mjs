@@ -38,6 +38,7 @@ const locales = {
     figureAria: '公平分配研究的主視覺圖片。',
     brand: '公平分配研究',
     navLabel: '主選單',
+    footnotesLabel: '註腳',
     skip: '跳至主要內容',
     canonical: `${siteUrl}/`,
   },
@@ -65,6 +66,7 @@ const locales = {
     figureAria: 'Fair allocation research illustration.',
     brand: 'Fair allocation research',
     navLabel: 'Main navigation',
+    footnotesLabel: 'Footnotes',
     skip: 'Skip to main content',
     canonical: `${siteUrl}/en/`,
   },
@@ -219,7 +221,7 @@ await mkdir(path.join(dist, 'assets'), { recursive: true });
 for (const [locale, ui] of Object.entries(locales)) {
   const file = path.join(root, 'content', ui.file);
   const article = parseArticle(await readFile(file, 'utf8'), file);
-  const articleHtml = String(await unified()
+  let articleHtml = String(await unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkMath)
@@ -228,6 +230,7 @@ for (const [locale, ui] of Object.entries(locales)) {
     .use(enhanceArticle, ui)
     .use(rehypeStringify)
     .process(article.body));
+  articleHtml = articleHtml.replace('>Footnotes</h2>', `>${ui.footnotesLabel}</h2>`);
 
   const outputDir = path.join(dist, ui.output);
   await mkdir(outputDir, { recursive: true });
